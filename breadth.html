@@ -2,12 +2,12 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Breadth Monitor</title>
 <style>
-:root{color-scheme:light;--bg:#f6f7f9;--panel:#fff;--fg:#1b1e23;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--accbg:#e8effd;
---g2:#25a05a;--g1:#c3ead2;--r2:#d64545;--r1:#f6cccc;--sel:rgba(250,190,0,.32);--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0f1115;--panel:#171a20;--fg:#e6e8ec;--mut:#8b93a1;--line:#2a2f38;--acc:#6ea0ff;--accbg:#1c2740;
---g2:#1f8a4d;--g1:#1f4430;--r2:#b73636;--r1:#4a2626;--sel:rgba(255,200,40,.28);--shadow:none}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1115;--panel:#171a20;--fg:#e6e8ec;--mut:#8b93a1;--line:#2a2f38;--acc:#6ea0ff;--accbg:#1c2740;
---g2:#1f8a4d;--g1:#1f4430;--r2:#b73636;--r1:#4a2626;--sel:rgba(255,200,40,.28);--shadow:none}}
+:root{color-scheme:light;--bg:#e1e2e7;--panel:#e9e9ed;--fg:#3760bf;--mut:#6172b0;--line:#c4c8da;--acc:#2e7de9;--accbg:#d0d5e3;
+--g2:#587539;--g1:#c5d9b0;--r2:#d6335f;--r1:#f2c3d0;--sel:rgba(224,175,104,.35);--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05)}
+:root[data-theme=dark]{color-scheme:dark;--bg:#1a1b26;--panel:#24283b;--fg:#c0caf5;--mut:#7f89b8;--line:#3b4261;--acc:#7aa2f7;--accbg:#2f3549;
+--g2:#3f7a3a;--g1:#2a3b33;--r2:#b3405c;--r1:#46283a;--sel:rgba(224,175,104,.28);--shadow:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#1a1b26;--panel:#24283b;--fg:#c0caf5;--mut:#7f89b8;--line:#3b4261;--acc:#7aa2f7;--accbg:#2f3549;
+--g2:#3f7a3a;--g1:#2a3b33;--r2:#b3405c;--r1:#46283a;--sel:rgba(224,175,104,.28);--shadow:none}}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;display:flex;flex-direction:column;padding:12px 16px;gap:10px}
@@ -64,14 +64,14 @@ td.g1,td.r1{color:var(--fg)}
 td.d-s{background-image:linear-gradient(rgba(47,111,228,.3),rgba(47,111,228,.3))}td.d-q{background-image:linear-gradient(rgba(224,138,30,.3),rgba(224,138,30,.3))}td.d-b{background-image:linear-gradient(rgba(139,63,209,.3),rgba(139,63,209,.3))}
 .foot{color:var(--mut);display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
 @media(max-width:900px){#panes{flex-direction:column}.split{display:none}.pane{min-height:60vh}}
-</style></head><body><style>.sitenav{display:flex;gap:16px;align-items:baseline;padding:8px 16px;font:600 13px system-ui,sans-serif;background:#171a20;color:#e6e8ec}.sitenav b{letter-spacing:.08em}.sitenav a{color:#9db8f0;text-decoration:none}.sitenav a.on{color:#fff;border-bottom:2px solid #6ea0ff}</style><nav class="sitenav"><b>MARKETVISION</b><a href="index.html">Market</a><a href="breadth.html" class=on>Breadth</a></nav>
+</style></head><body><style>.sitenav{display:flex;gap:16px;align-items:baseline;padding:8px 16px;font:600 13px system-ui,sans-serif;background:#16161e;color:#c0caf5}.sitenav b{letter-spacing:.08em}.sitenav a{color:#7aa2f7;text-decoration:none}.sitenav a.on{color:#fff;border-bottom:2px solid #bb9af7}</style><nav class="sitenav"><b>MARKETVISION</b><a href="index.html">Market</a><a href="breadth.html" class=on>Breadth</a></nav>
 <div class="top">
  <h1>Breadth Monitor</h1>
  <span class="sub" id="asof"></span>
  <span class="badge" id="bspy"></span><span class="badge" id="bqqq"></span>
  <span class="sp"></span>
  <button class="btn" id="bFlt" title="Open the controls: panes, dates, view, columns">Filters</button><button class="btn" id="bHelp" title="How to read and use this page">Help</button>
- <span class="sub">generated 2026-12-01 18:06</span>
+ <span class="sub">generated 2026-12-01 18:07</span>
 <div class="pop" id="pHelp" hidden><div class="hb" id="hb">
  <div class="full"><h3>What this is</h3><ul>
   <li>A daily market-breadth table: one row per trading day, newest first, one column per measure. It answers "is the move broad or narrow, and is selling or buying getting stretched?" for four universes: all tracked stocks, S&amp;P 500, Nasdaq-100 and Russell 2000.</li>
